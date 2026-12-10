@@ -5,8 +5,20 @@ const REACTIONS = ['😂', '🔥', '😱', '👏', '🤔', '😈'];
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const canSpeak = Boolean(SR && window.isSecureContext);
 const app = $('#app');
-const socket = connect();
+const params = new URLSearchParams(location.search);
 
+// Endereço curto: na raiz, uma tela grande sem toque vira TV, a não ser que já exista
+// uma TV aberta por perto. "?controle" força o modo celular e fica lembrado.
+if (params.has('controle')) localStorage.setItem('giraletra:controle', '1');
+if (params.has('tv')) localStorage.removeItem('giraletra:controle');
+const bigScreen = innerWidth >= 1000 && navigator.maxTouchPoints === 0;
+if (!store.get(KEY) && !params.get('sala') && !params.has('controle') && !localStorage.getItem('giraletra:controle') && (bigScreen || params.has('tv'))) {
+  let nearCode = null;
+  try { nearCode = (await (await fetch('/api/near')).json()).code; } catch { /* sem resposta: segue como TV */ }
+  if (!nearCode || params.has('tv')) { location.replace('/tv'); await new Promise(() => {}); }
+}
+
+const socket = connect();
 let session = store.get(KEY);
 let me = null, state = null, lastEvent = 0;
 let slots = [], slotKey = '', listening = false, recognition = null, heard = '';
@@ -189,7 +201,7 @@ function home() {
     <label>Seu nome<input id="name" maxlength="18" autocomplete="nickname" enterkeyhint="go" value="${name}" placeholder="Como te chamam?"></label>
     <label>Código da sala<input id="code" class="code-input" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="ABCD" value="${esc(code)}"></label>
     <div class="row"><button class="primary" data-do="join">Entrar</button><button class="ghost" data-do="create">✨ Criar sala</button></div>
-    <p class="hint">Tem TV ou computador por perto? Abra <b>${esc(location.host)}/tv</b> nele e escaneie o QR code.</p>
+    <p class="hint">Tem TV ou computador por perto? Abra <b>${esc(location.host)}</b> nele e escaneie o QR code. <a href="/tv">Usar este aparelho como TV</a></p>
   </section>`;
 }
 

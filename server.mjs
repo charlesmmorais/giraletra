@@ -27,7 +27,7 @@ app.use((req, res, next) => {
   });
   next();
 });
-app.use(express.static(path.join(ROOT, 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(ROOT, 'public'), { maxAge: 0 }));
 app.get('/tv', (req, res) => res.sendFile(path.join(ROOT, 'public', 'tv.html')));
 app.get('/healthz', (req, res) => res.send('ok'));
 
@@ -224,7 +224,7 @@ setInterval(() => {
 
 server.listen(PORT, '0.0.0.0', () => {
   const lan = lanAddress();
-  console.log(`Gira Letra pronto!\n  TV:       http://${lan}:${PORT}/tv\n  Celular:  http://${lan}:${PORT}/\n  Neste PC: http://localhost:${PORT}`);
+  console.log(`Gira Letra pronto!\n  TV e celulares: http://${lan}:${PORT}\n  Neste PC:       http://localhost:${PORT}\n  (forçar tabuleiro: /tv · forçar controle: /?controle)`);
   console.log('Modos:', Object.values(MODES).map(m => `${m.label} (${m.seconds}s)`).join(' · '));
 });
 

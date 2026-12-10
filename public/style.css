@@ -173,6 +173,8 @@ body.tv main { height: 100vh; padding: 3vh 3vw; }
 .qr-wait { width: 100%; height: 100%; border-radius: 12px; background: linear-gradient(90deg, #eee, #ddd, #eee); background-size: 200%; animation: shimmer 1s infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .join-url { color: var(--muted); margin: 14px 0 0; font-size: 1.1em; }
+.join-url b { display: block; color: var(--ink); font-size: 1.5em; letter-spacing: -.01em; }
+.keys-help a { color: inherit; }
 .join-code { font-size: 1.3em; margin: 4px 0 18px; }
 .join-code strong { font: 900 2.2em/1 ui-monospace, monospace; letter-spacing: .14em; color: var(--gold); vertical-align: middle; }
 .tv-roster { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; }
