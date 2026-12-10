@@ -100,7 +100,7 @@ function lobby() {
     </div>
     <div class="tv-join card">
       <div class="qr">${qr?.svg || '<div class="qr-wait"></div>'}</div>
-      <p class="join-url">${esc((qr?.url || '').replace(/^https?:\/\//, '').replace(/\?sala=.*/, ''))}</p>
+      <p class="join-url">ou abra no celular <b>${esc((qr?.url || '').replace(/^https?:\/\//, '').replace(/\/?\?sala=.*/, ''))}</b></p>
       <p class="join-code">código <strong>${esc(state.code)}</strong></p>
       <ul class="tv-roster">${state.players.map(p => `<li style="--c:${p.color}" class="${p.connected ? '' : 'away'}"><span class="av">${p.avatar}</span>${esc(p.name)}${p.id === state.hostId ? ' 👑' : ''}</li>`).join('') || '<li class="empty">Esperando jogadores…</li>'}</ul>
     </div>

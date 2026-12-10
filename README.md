@@ -14,16 +14,15 @@ npm start
 O terminal mostra os endereços, por exemplo:
 
 ```
-TV:       http://192.168.0.10:3000/tv
-Celular:  http://192.168.0.10:3000/
+TV e celulares:  http://192.168.0.10:3000
 ```
 
-1. **Na TV ou no computador**, abra `/tv`. Aparecem uma sala nova, um QR code e o código de 4 letras.
+1. **Na TV ou no computador**, abra o endereço principal (ex.: `giraletra.fly.dev`). Telas grandes sem toque viram tabuleiro automaticamente, a menos que já exista uma TV aberta por perto. Aparecem uma sala nova, um QR code e o código de 4 letras.
 2. **Nos celulares**, escaneie o QR code (ou abra o endereço e digite o código). Quem já está na mesma rede da TV recebe o atalho **📺 TV encontrada aqui perto**.
 3. O primeiro celular a entrar vira o **anfitrião 👑**. Ele escolhe o modo, adiciona **robôs 🤖** se quiser e inicia a partida.
 4. Sem TV? Um celular pode tocar em **✨ Criar sala** e convidar os outros com **📤 Convidar**.
 
-Na TV, clique uma vez (ou aperte OK no controle remoto) para liberar o som. Teclas: **M** som, **N** narrador, **F** tela cheia, **Enter** inicia ou continua quando a sala foi criada pela TV.
+Na TV, clique uma vez (ou aperte OK no controle remoto) para liberar o som. Para forçar um modo, use `/tv` (tabuleiro) ou `/?controle` (controle; fica lembrado no aparelho). Teclas: **M** som, **N** narrador, **F** tela cheia, **Enter** inicia ou continua quando a sala foi criada pela TV.
 
 ## Regras
 
