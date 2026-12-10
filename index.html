@@ -1,16 +1,19 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gira Letra</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f5eddb;color:#132f37;font:17px 'DM Sans',system-ui,sans-serif}header{background:#13333a;color:#fff6df;padding:14px max(5vw,18px);display:flex;align-items:center;justify-content:space-between}header strong{font-size:24px;letter-spacing:-1px}main{max-width:1060px;margin:auto;padding:4vh 5vw}h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.03;margin:.3em 0}h1{font-size:clamp(44px,7vw,86px)}h2{font-size:clamp(32px,5vw,60px)}p{line-height:1.5}button,input{font:inherit;border-radius:12px;padding:12px 16px}button{cursor:pointer;font-weight:750;color:#fff;background:#126056;border:0;box-shadow:0 3px 0 #0a3735}button:disabled{cursor:default}input{width:100%;margin:6px 0 15px;border:2px solid #a8ab99;background:#fffdf5}.box{max-width:440px;margin:18px 0}.alt{color:#14373c;background:#e3d8bf}.actions{display:flex;gap:10px;flex-wrap:wrap}.score{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.player{border:1px solid #b1b6a1;padding:7px 12px;border-radius:20px;background:#fffbef}.current{background:#153c40;color:white}.out{text-decoration:line-through;opacity:.6}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:580px;margin:18px 0}.key{background:#ffe8a2;color:#19383d;font-size:24px;box-shadow:0 4px 0 #ad965c}.locked{background:#cec9ba;color:#656761;box-shadow:none}.selected{background:#df633e;color:white}#error{color:#9c3220;font-weight:bold}.timer{font:800 30px monospace;color:#a93d22}.board{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:24px}.wheel{position:relative;aspect-ratio:1;background:radial-gradient(circle,#fbe8ad 0 38%,#19827a 39% 55%,#163f44 56%);border-radius:50%;box-shadow:0 8px 0 #0d3034}.wheel b{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:10%;aspect-ratio:1;border-radius:24%;font-size:clamp(14px,2.5vw,32px);background:#ffe8a2}.wheel .locked{background:#37575a;color:#a4afaa}.hub{position:absolute;inset:38% 25%;display:grid;place-content:center;text-align:center}.hub strong{font:800 clamp(32px,6vw,80px) monospace}.hub small{font-weight:700}.code{font:800 1.1em monospace;letter-spacing:.12em}label{font-weight:650}details{margin:24px 0;line-height:1.5}summary{cursor:pointer}a{color:#135750}@media(max-width:650px){.board{grid-template-columns:1fr}.wheel{width:min(100%,410px);margin:auto}main{padding-top:20px}}
-</style>
+body{background:radial-gradient(ellipse at 50% 0,#253b78,#0b102a 65%);color:#f4f7ff}header{background:#0b102a;border-bottom:1px solid #344677}header strong{color:#ffd765}main{max-width:1250px}h1,h2{font-family:system-ui,sans-serif;font-weight:900;color:#fff;text-shadow:0 4px 0 #17254a}button{background:#ffcb4d;color:#18213d;box-shadow:0 5px 0 #a87819}button:active{transform:translateY(3px);box-shadow:0 2px 0 #a87819}.alt{background:#314677;color:white;box-shadow:0 4px 0 #17254a}.player{background:#23365c;color:white;border-color:#50628b}.current{background:#ffd765;color:#15213a}.key{background:linear-gradient(#fff1ac,#ffcc4b);color:#18213d}.locked{background:#303a59;color:#8e9ab6;box-shadow:none}.selected{background:#ff7959;color:white}.wheel{background:radial-gradient(circle,#f4f8ff 0 31%,#436ce5 32% 48%,#2445a5 49% 64%,#152759 65%);box-shadow:0 14px 0 #080f27,0 24px 50px #0009;border:5px solid #6888ff}.wheel b{background:linear-gradient(#fff7c5,#ffcf53);color:#15213a;box-shadow:0 5px 0 #9e751c;transition:all .2s}.wheel .locked{background:#23375d;color:#8292b4;box-shadow:inset 0 4px 6px #0008;transform:translate(-50%,-44%) scale(.94)}.hub{color:#18213d}.timer{color:#ffd765}.code{color:#ffd765}a{color:#a9c8ff}#error{color:#ff9e91}.qr{width:150px;border-radius:12px;background:white;padding:5px}.modes{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.modes .active{outline:3px solid #fff}.victory{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}.avatar{display:inline-grid;place-items:center;border-radius:50%;width:25px;height:25px;margin-right:6px;background:var(--avatar);color:#10172e;font-weight:bold}.bar{height:9px;background:#293b62;border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#ffd765;transition:width .1s linear}.lobbyqr{display:flex;align-items:center;gap:20px;flex-wrap:wrap}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <header><strong>Gira Letra</strong><span id="badge"></span></header><main><div id="app"></div><p id="error" role="alert"></p><details><summary>Como jogar</summary><p>Em 10 segundos, fale uma resposta da categoria, toque na inicial e confirme. O grupo julga a resposta em voz alta antes da confirmação. Para uma resposta recusada, toque em “Sair da rodada”. Quem esgota o tempo também sai. O último jogador ganha a carta. Quem acumular três cartas vence.</p><p>Se a roda esvaziar, uma nova carta entra em jogo. Na prorrogação, dê duas respostas com iniciais distintas no mesmo turno. Cada nova prorrogação pede uma resposta a mais. Quando sobrarem menos letras que o exigido, basta usar as restantes. O vencedor leva todas as cartas da rodada.</p></details></main>
 <script>
 const app=document.querySelector('#app'), badge=document.querySelector('#badge'), err=document.querySelector('#error');
 const tv=location.pathname==='/tv', key='gira-'+(tv?'tv':'controle');
 let session=JSON.parse(sessionStorage.getItem(key)||'{}'),state,selected='',last='',busy=false,offset=0;
+let audio,muted=false,lastTick=-1;
+function tone(freq=440){if(muted||!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.045,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.16);}
+document.addEventListener('pointerdown',()=>{try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();}catch{} });
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function home(){
  badge.textContent=tv?'Tabuleiro da TV':'Controle';
- app.innerHTML='<h1>Gira Letra</h1><p>'+(tv?'Conecte a TV à sala criada em um celular.':'Fale a palavra, trave a letra e passe a vez.')+'</p><div class="box">'+(tv?'':'<label>Seu nome<input id="name" maxlength="18" autocomplete="given-name"></label>')+'<label>Código da sala<input id="code" maxlength="4" autocapitalize="characters" placeholder="ABCD"></label><div class="actions"><button data-action="join">'+(tv?'Conectar TV':'Entrar na sala')+'</button>'+(tv?'':'<button class="alt" data-action="create">Criar sala</button>')+'</div></div>';
+ app.innerHTML='<h1>Gira Letra</h1><p>'+(tv?'Crie uma sala na TV ou conecte a uma sala existente.':'Fale a palavra, trave a letra e passe a vez.')+'</p><div class="box">'+(tv?'':'<label>Seu nome<input id="name" maxlength="18" autocomplete="given-name"></label>')+'<label>Código da sala<input id="code" maxlength="4" autocapitalize="characters" placeholder="ABCD"></label><div class="actions"><button data-action="join">'+(tv?'Conectar TV':'Entrar na sala')+'</button>'+'<button class="alt" data-action="create">Criar sala</button>'+'</div></div>';
  document.querySelector('#code').value=new URLSearchParams(location.search).get('sala')||'';
 }
 function clock(){return Math.max(0,Math.ceil((state.deadline-Date.now()-offset)/1000));}
@@ -19,18 +22,25 @@ function wheel(){return '<div class="wheel">'+[...state.letters].map((c,i)=>{con
 function render(){
  const s=state, playing=s.phase==='playing', mine=!tv&&playing&&s.me===s.turn;
  badge.textContent='Sala '+s.code;
- const scores='<div class="score">'+s.players.map((p,i)=>'<span class="player '+(playing?(i===s.turn?'current':!s.active.includes(i)?'out':''):'')+'">'+esc(p.name)+' · '+p.score+'</span>').join('')+'</div>';
+ const scores='<div class="score">'+s.players.map((p,i)=>'<span class="player '+(playing?(i===s.turn?'current':!s.active.includes(i)?'out':''):'')+'">'+'<span class="avatar" style="--avatar:'+['#ffd765','#85d9ff','#ff9bb6','#9de5aa','#c4aaff','#ffad79','#7ce4dd','#e3ed99'][i]+'">'+(p.bot?'🤖':esc(p.name[0]))+'</span>'+esc(p.name)+' · '+p.score+'</span>').join('')+'</div>';
  if(!playing){
  const lobby=s.phase==='lobby', end=s.phase==='finished';
  const title=lobby?'Sala '+s.code:esc(s.players[s.winners[0]].name)+(end?' venceu!':' levou a rodada!');
  app.innerHTML='<h1>'+title+'</h1><p>'+(lobby?'Abra '+esc(location.origin)+' nos celulares e entre com o código <strong class="code">'+s.code+'</strong>.':'Cartas conquistadas nesta rodada: '+s.level+'.')+'</p>'+scores+
- (!tv&&s.me===0?'<button data-action="start" '+(s.players.length<2?'disabled':'')+'>'+(lobby?'Iniciar partida':end?'Jogar novamente':'Próxima rodada')+'</button>':'<p>Aguardando o anfitrião.</p>')+
+ (s.host?'<button data-action="start" '+(s.players.length<2?'disabled':'')+'>'+(lobby?'Iniciar partida':end?'Jogar novamente':'Próxima rodada')+'</button>':'<p>Aguardando o anfitrião.</p>')+
  (lobby&&s.players.length<2?'<p>São necessários pelo menos dois jogadores.</p>':'')+
  (lobby&&!tv?'<p><a target="_blank" rel="noopener" href="/tv?sala='+s.code+'">Abrir tabuleiro da TV</a></p>':'');
+ if(lobby){
+ const invite=location.origin+'/?sala='+s.code;
+ app.insertAdjacentHTML('beforeend','<div class="lobbyqr"><img class="qr" alt="QR Code para entrar" src="/qr?sala='+s.code+'"><div><p>Escaneie para jogar</p><a href="'+esc(invite)+'">'+esc(invite)+'</a></div></div>');
+ if(s.host)app.insertAdjacentHTML('beforeend','<div class="modes">'+['classico','infantil','desafio'].map((m,i)=>'<button class="alt '+(s.mode===m?'active':'')+'" data-mode="'+m+'">'+['Clássico · 10s','Infantil · 15s','Desafio · 7s'][i]+'</button>').join('')+'</div><button class="alt" data-action="bot" '+(s.players.length>=8?'disabled':'')+'>Adicionar robô</button>');
+ }else{app.classList.add('victory');tone(end?880:660);}
  return;
  }
+ app.classList.remove('victory');
  const need=Math.min(s.level,s.letters.length-s.used.length);
- const heading='<small>Rodada '+s.round+' · '+(s.level===1?'1 carta':s.level+' cartas em jogo')+'</small><h2>'+esc(s.category)+'</h2><p><strong>'+(mine?'Sua vez': 'Vez de '+esc(s.players[s.turn].name))+'</strong> · '+need+(need===1?' resposta':' respostas')+'</p>';
+ const botNote=s.lastBot?'<p>🤖 '+esc(s.lastBot.name)+': '+esc(s.lastBot.words.join(', '))+'</p>':'';
+ const heading='<small>Rodada '+s.round+' · '+(s.level===1?'1 carta':s.level+' cartas em jogo')+'</small><h2>'+esc(s.category)+'</h2><p><strong>'+(mine?'Sua vez': 'Vez de '+esc(s.players[s.turn].name))+'</strong> · '+need+(need===1?' resposta':' respostas')+'</p>'+botNote+'<div class="bar"><i data-bar></i></div>';
  if(tv){app.innerHTML='<div class="board"><div>'+heading+scores+'</div>'+wheel()+'</div>';return;}
  app.innerHTML=heading+timer()+' s<div class="grid">'+[...s.letters].map(c=>'<button class="key '+(s.used.includes(c)?'locked':selected.includes(c)?'selected':'')+'" data-letter="'+c+'" aria-pressed="'+selected.includes(c)+'" '+(!mine||s.used.includes(c)?'disabled':'')+'>'+c+'</button>').join('')+'</div>'+(mine?'<div class="actions"><button data-action="letter" '+(selected.length===need?'':'disabled')+'>Confirmar '+selected+'</button><button class="alt" data-action="pass">Sair da rodada</button></div>':'')+scores;
 }
@@ -41,10 +51,10 @@ async function request(action,extra={}){
  try{
  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,...extra})});
  const next=await response.json();
- if(next.error){if(next.error==='Sala não encontrada.'&&session.code){session={};sessionStorage.removeItem(key);state=null;home();}throw Error(next.error);}
+ if(next.error){if(next.error==='Sala não encontrada.'&&session.code){session={};sessionStorage.removeItem(key);state=null;last='';home();if(action==='state'){err.textContent='A sala anterior expirou. Crie uma nova ou entre com outro código.';return;}}throw Error(next.error);}
  session={code:next.code,token:next.credential||session.token};sessionStorage.setItem(key,JSON.stringify(session));
  offset=next.now-Date.now();
- const fingerprint=JSON.stringify([next.code,next.phase,next.round,next.deadline,next.used,next.players]);
+ const fingerprint=JSON.stringify([next.code,next.phase,next.round,next.deadline,next.used,next.players,next.mode,next.host,next.lastBot]);
  state=next;if(fingerprint!==last){selected='';last=fingerprint;render();}
  if(action!=='state'||err.dataset.network==='1'){err.textContent='';err.dataset.network='';}
  }catch(e){err.textContent=e.message;if(e instanceof TypeError)err.dataset.network='1';}
@@ -52,12 +62,13 @@ async function request(action,extra={}){
 }
 app.onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
- if(b.dataset.letter){const c=b.dataset.letter;const need=Math.min(state.level,state.letters.length-state.used.length);if(selected.includes(c))selected=selected.replace(c,'');else if(selected.length<need)selected+=c;else if(need===1)selected=c;render();return;}
+ if(b.dataset.mode){request('mode',{mode:b.dataset.mode});return;}
+ if(b.dataset.letter){tone(520);const c=b.dataset.letter;const need=Math.min(state.level,state.letters.length-state.used.length);if(selected.includes(c))selected=selected.replace(c,'');else if(selected.length<need)selected+=c;else if(need===1)selected=c;render();return;}
  const a=b.dataset.action;
- if(a==='join'||a==='create') request(tv?'state':a,{code:document.querySelector('#code').value.trim().toUpperCase(),name:document.querySelector('#name')?.value});
+ if(a==='join'||a==='create') request(tv?(a==='create'?'createTV':'state'):a,{code:document.querySelector('#code').value.trim().toUpperCase(),name:document.querySelector('#name')?.value});
  else request(a,{stamp:a==='start'?state.phase+state.round:state.deadline,letter:selected});
 };
 home();if(session.code)request('state');
 setInterval(()=>{if(session.code)request('state');},350);
-setInterval(()=>{if(state?.phase==='playing')document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=clock());},100);
+setInterval(()=>{if(state?.phase==='playing'){const c=clock();document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=c);const duration=state.mode==='infantil'?15:state.mode==='desafio'?7:10;document.querySelectorAll('[data-bar]').forEach(el=>el.style.width=Math.max(0,Math.min(100,(state.deadline-Date.now()-offset)/(duration*10)))+'%');if(c!==lastTick){lastTick=c;if(c<=3&&c>0)tone(650);}}},100);
 </script></html>
