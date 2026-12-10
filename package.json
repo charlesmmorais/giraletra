@@ -1,15 +1,23 @@
 {
   "name": "gira-letra",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "description": "Jogo de palavras com a TV como tabuleiro e o celular como controle",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test regras.test.mjs"
+    "test": "node --test test/game.test.mjs test/sim.test.mjs test/server.test.mjs"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "qrcode": "1.5.4"
+    "compression": "^1.8.0",
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
   }
 }

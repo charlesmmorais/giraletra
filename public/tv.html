@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f2c">
+<title>Gira Letra · TV</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="tv">
+<div class="aurora" aria-hidden="true"></div>
+<main id="app"></main>
+<div class="tv-controls">
+  <button id="sound-gate" class="gate" hidden>🔊 Clique (ou OK no controle) para ativar o som</button>
+  <span class="keys-help">M som · N narrador · F tela cheia</span>
+</div>
+<div id="offline" hidden>Reconectando…</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/tv.js"></script>
+</body>
+</html>
